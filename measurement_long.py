@@ -58,7 +58,7 @@ class Millimeter:
     
 
     def __repr__(self): 
-        return f"{self.label}({self._value})"
+        return f"{type(self).__name__}({self._value})"
 
 
     def __hash__(self):
@@ -75,9 +75,11 @@ class Millimeter:
     def __le__(self, other):
 
         if self.as_millimeters()  < other.as_millimeters(): 
-            return False
-        elif self.as_millimeters() == other.as_millimeters():
             return True
+        elif self.as_millimeters() == other.as_millimeters():
+            return False
+        else:
+            return False
 
     def __int__(self):
 
@@ -92,7 +94,7 @@ class Millimeter:
 
 
 class Centimeter(Millimeter):
-    label ='Санитметр'
+    label ='Сантиметр'
     ratio = 10
 
     def __init__ (self,value):
